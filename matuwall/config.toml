@@ -1,0 +1,26 @@
+[general]
+directory = "~/.local/share/Wallpapers"
+backend = "awww"
+
+[backend.awww]
+args = ["--transition-type", "fade", "--transition-duration", "1.0", "--transition-fps", "100"]
+
+[window]
+radius = 0
+margin = 35
+background = "none"
+
+[grid]
+radius = 0
+ring_width = 2
+carousel = false
+spacing = 30
+
+[colors]
+ring = "#ffffffff"
+
+[input]
+mouse = true
+
+[hooks]
+on_apply = ["matugen image {path} --source-color-index 0 -t scheme-content"]
