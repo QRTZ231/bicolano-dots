@@ -1,0 +1,73 @@
+# MATUGEN CONFIGURATION
+
+#base16 colors
+[config.custom_colors]
+base08 = { color = "#e06c75", blend = true } # Red
+base09 = { color = "#d19a66", blend = true } # Orange
+base0a = { color = "#e5c07b", blend = true } # Yellow
+base0b = { color = "#98c379", blend = true } # Green
+base0c = { color = "#56b6c2", blend = true } # Cyan
+base0d = { color = "#61afef", blend = true } # Blue
+base0e = { color = "#c678dd", blend = true } # Purple
+base0f = { color = "#be5046", blend = true } # Brown / Dark Red
+
+#MangoWM
+[templates.mango]
+input_path = './templates/mango-colors.conf'
+output_path = '~/.config/mango/colors.conf'
+
+#GTK
+[templates.gtk3]
+input_path = './templates/gtk-colors.css'
+output_path = '~/.config/gtk-3.0/colors.css'
+
+[templates.gtk4]
+input_path = './templates/gtk-colors.css'
+output_path = '~/.config/gtk-4.0/colors.css'
+post_hook = 'bash ~/.config/matugen/post-hook-scripts/gtk-themes-reload.sh'
+
+#Qt
+[templates.qt5ct]
+input_path = './templates/qtct-colors.conf'
+output_path = '~/.config/qt5ct/colors/matugen.conf'
+
+[templates.qt6ct]
+input_path = './templates/qtct-colors.conf'
+output_path = '~/.config/qt6ct/colors/matugen.conf'
+
+[templates.waybar]
+input_path = './templates/css-colors.css'
+output_path = '~/.config/waybar/colors.css'
+post_hook = 'pkill -SIGUSR2 waybar'
+
+#Terminal
+[templates.kitty]
+input_path = './templates/kitty-colors.conf'
+output_path = '~/.config/kitty/themes/Matugen.conf'
+post_hook = 'kitty +kitten themes --reload-in=all Matugen'
+
+#App Launcher
+[templates.fuzzel]
+input_path = './templates/fuzzel-colors.ini'
+output_path = '~/.config/fuzzel/colors.ini'
+
+#SwayNC
+[templates.swaync]
+input_path = './templates/css-colors.css'
+output_path = '~/.config/swaync/colors.css'
+post-hook = 'swaync-client -rs'
+
+#Logout Screen
+[templates.wlogout]
+input_path = './templates/css-colors.css'
+output_path = '~/.config/wlogout/colors.css'
+
+#Hyprlock
+[templates.hyprland]
+input_path = './templates/hypr-colors.conf'
+output_path = '~/.config/hypr/hyprlock-colors.conf'
+
+#Text Editor
+[templates.nvim]
+input_path = './templates/nvim-colors.lua'
+output_path = '~/.cache/matugen/nvim-colors.lua'
