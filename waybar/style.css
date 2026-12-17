@@ -1,0 +1,87 @@
+@import "colors.css";
+
+* {
+    font-family: "JetBrainsMono Nerd Font Propo";
+    font-size: 12px;
+}
+
+window#waybar {
+    background-color: @background;
+    color: @on_surface;
+}
+
+tooltip {
+    background-color: @background;
+    border-radius: 0px;
+}
+
+tooltip label {
+    color: @on_surface;
+}
+
+#workspaces button {
+    padding: 3px;
+    color: @on_surface;
+    border-bottom: 3px solid @background;
+    border-radius: 0px;
+}
+#workspaces button.active {
+    color: @on_surface;
+    border-bottom: 3px solid @primary;
+    border-radius: 0px;
+}
+#workspaces button.empty {
+    color: alpha(@on_surface, 0.5);
+    border-radius: 0px;
+}
+#workspaces button.empty.active {
+    color: @on_surface;
+    border-bottom: 3px solid @primary;
+    border-radius: 0px;
+}
+#workspaces button.urgent {
+    background-color: alpha(@error, 0.3);
+    border-bottom: 3px solid @error;
+    border-radius: 0px;
+}
+
+#custom-line {
+    padding: 0 3px;
+}
+
+#custom-dot {
+    padding: 0 5px;
+}
+
+#layout {
+    color: @on_surface;
+    padding: 0 5px;
+}
+
+#cpu,
+#memory,
+#wireplumber {
+    padding: 0 8px;
+}
+
+#wireplumber:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+#memory.warning,
+#cpu.warning {
+    color: @base09;
+}
+
+#memory.critical,
+#cpu.critical {
+    color: @error;
+}
+
+#controlcenter {
+    padding: 0 4px;
+}
+
+#controlcenter:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
