@@ -1,0 +1,146 @@
+{
+	"spacing": 4,
+
+	"layer": "top",
+	
+	"modules-left": ["group/workspaces", "custom/line", "mango/layout", "custom/line", "mango/window"],
+
+	"modules-center": ["clock", "custom/dot", "clock#date"],
+
+	"modules-right": ["tray", "custom/line", "cpu", "memory", "custom/line", "wireplumber", "custom/line", "group/controlcenter"],
+
+	"mango/workspaces#main": {
+		"format": "{index}",
+		"hide-empty": false,
+		"on-click": "activate",
+		"tag-filter": [1, 2, 3, 4, 5]
+	},
+
+	"mango/workspaces#extra": {
+		"format": "{index}",
+		"hide-empty": true,
+		"on-click": "activate",
+		"tag-filter": [6, 7, 8, 9]
+	},
+
+	"group/workspaces": {
+		"orientation": "horizontal",
+		"modules": [
+			"mango/workspaces#main",
+			"mango/workspaces#extra"
+		]
+	},
+
+	"mango/layout": {
+		"format": "{}",
+		"format-DW": "D" 
+	},
+
+	"mango/window": {
+		"format": "{title}",
+		"icon": true,
+		"icon-size": 16,
+		"max-length": 30
+	},
+
+	"clock": {
+		"format": "{:%I:%M %p}",
+		"tooltip": false
+	},
+
+	"clock#date": {
+		"format": "{:%a %b %d}",
+		"tooltip-format": "<tt>{calendar}</tt>"
+	},
+
+	"tray": {
+		"icon-size": 16,
+		"spacing": 10
+	},
+
+	"cpu": {
+		"format": " {usage}%",
+		"interval": 3,
+		"tooltip": false,
+		"states": {
+			"warning": 80,
+			"critical": 90
+		}
+	},
+
+	"memory": {
+		"format": " {percentage}%",
+		"interval": 3,
+		"tooltip-format": "{used:0.1f}G / {total:0.1f}G",
+		"states": {
+			"warning": 70,
+			"critical": 95
+		}
+	},
+
+	"wireplumber": {
+		"format": "{icon} {volume}%",
+		"format-muted": " 0%",
+		"format-icons": ["", "", ""],
+		"on-click": "swaync-client -t -sw",
+		"on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+		"scroll-step": 1
+	},
+
+	"bluetooth": {
+		"format": " 󰂯 ",
+		"format-off": "",
+		"format-disabled": "",
+		"on-click": "adw-bluetooth"
+	},
+
+	"network": {
+		"format": "",
+		"format-ethernet": "  ",
+		"format-wifi": " 󰖩 ",
+		"format-disconnected": " 󰅖 ",
+		"tooltip-format": "{ifname} via {gwaddr}",
+		"tooltip-format-ethernet": "{ifname}: {ipaddr}/{cidr}",
+		"tooltip-format-wifi": "{essid} ({signalStrength}%)",
+		"tooltip-format-disconnected": "Disconnected"
+	},
+
+	"custom/notifications": {
+		"tooltip": "false",
+		"format": " {icon} ",
+		"format-icons": {
+			"notification": "󱅫",
+			"none": "󰂚",
+			"dnd-notification": "󰂛",
+			"dnd-none": "󰂛",
+			"inhibited-notification": "󱅫",
+			"inhibited-none": "󰂚",
+			"dnd-inhibited-notification": "󰂛",
+			"dnd-inhibited-none": "󰂛"
+		},
+		"return-type": "json",
+		"exec-if": "which swaync-client",
+		"exec": "swaync-client -swb",
+		"on-click": "swaync-client -t -sw",
+		"escape": true
+	},
+
+	"group/controlcenter": {
+		"orientation": "horizontal",
+		"modules": [
+			"bluetooth",
+			"network",
+			"custom/notifications"
+		]
+	},
+
+	"custom/dot": {
+		"format": "•",
+		"interval": "once"
+	},
+
+	"custom/line": {
+		"format": "|",
+		"interval": "once"
+	}
+}
