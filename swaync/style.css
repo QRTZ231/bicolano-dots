@@ -1,0 +1,46 @@
+@import "colors.css";
+
+* {
+    font-family: "JetBrainsMono Nerd Font Propo";
+}
+
+.control-center {
+    background: @background;
+    box-shadow: inset 0 0 0 2px @outline_variant;
+    border-radius: 0px;
+}
+
+.notification {
+    background: @background;
+    border: 2px solid @outline_variant;
+    margin: 0 -2px 0 0;
+    border-radius: 0px;
+}
+
+.notification-row .notification-background,
+.notification-row .notification-background .notification,
+.notification-row .notification-background .notification .notification-default-action,
+.notification-row .notification-background .notification .notification-action {
+  border-radius: 0px;
+}
+
+.close-button {
+  opacity: 0;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+}
+
+list,
+listview,
+row,
+listview row,
+listview row:selected,
+listview row:hover,
+listview row:focus,
+listview row:active {
+    background-color: transparent;
+    box-shadow: none;
+    outline: none;
+}
