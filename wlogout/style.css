@@ -1,0 +1,52 @@
+* {
+	background-image: none;
+	box-shadow: none;
+}
+
+@import "colors.css";
+
+window {
+    background-color: rgba(12, 12, 12, 0.8);
+}
+
+button {
+    border-radius: 0;
+    border-color: @surface_container;
+    text-decoration-color: #FFFFFF;
+    color: #FFFFFF;
+    background-color: @background;
+    border-style: solid;
+    border-width: 2px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 25%;
+}
+
+button:focus, button:active {
+    background-color: @background;
+    outline-style: solid;
+    outline-width: 2px;
+    outline-color: @primary;
+    outline-offset: -2px;
+    outline-radius: 0px;
+}
+
+#lock {
+    background-image: image(url("/home/<name>/.config/wlogout/icons/lock-icon.png"));
+}
+
+#logout {
+    background-image: image(url("/home/<name>/.config/wlogout/icons/logout-icon.png"));
+}
+
+#suspend {
+    background-image: image(url("/home/<name>/.config/wlogout/icons/sleep-icon.png"));
+}
+
+#shutdown {
+    background-image: image(url("/home/<name>/.config/wlogout/icons/power-icon.png"));
+}
+
+#reboot {
+    background-image: image(url("/home/<name>/.config/wlogout/icons/reboot-icon.png"));
+}
