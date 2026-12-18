@@ -136,11 +136,13 @@
 
 	"custom/dot": {
 		"format": "•",
-		"interval": "once"
+		"interval": "once",
+    "tooltip": false
 	},
 
 	"custom/line": {
 		"format": "|",
-		"interval": "once"
+		"interval": "once",
+    "tooltip": false
 	}
 }
